@@ -180,7 +180,7 @@ export function CalendarPanel({
             aria-label="Previous month"
             disabled={!canGoBack}
             onClick={() => shiftMonth(-1)}
-            className="flex cursor-pointer items-center justify-center disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex cursor-pointer items-center justify-center disabled:cursor-default disabled:opacity-30"
             style={navButton}
           >
             <FiChevronLeft aria-hidden />
@@ -235,7 +235,7 @@ export function CalendarPanel({
                   year: 'numeric',
                 })}${isMarked ? ', has events' : ''}`}
                 onClick={() => onSelect(iso)}
-                className="relative flex cursor-pointer items-center justify-center transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                className="relative flex cursor-pointer items-center justify-center transition-colors hover:bg-white/15 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
                 style={{
                   width: fig(38),
                   height: fig(38),

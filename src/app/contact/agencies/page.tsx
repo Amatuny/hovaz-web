@@ -93,7 +93,7 @@ export default async function AgenciesPage() {
               {/* Group inquiry CTA */}
               <Link
                 href="/contact/form?type=agency"
-                className="btn-primary w-full text-center block"
+                className="btn-primary btn-md w-full text-center"
               >
                 {t.agencies.button}
               </Link>

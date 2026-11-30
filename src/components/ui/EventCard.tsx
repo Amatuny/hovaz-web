@@ -92,7 +92,7 @@ export function EventCard({
               .url()}
             alt={card.image.alt ?? card.title}
             fill
-            className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.115] group-focus-within:scale-[1.115]"
+            className="motion-scale object-cover transition-transform duration-[250ms] ease-out group-hover:scale-[1.115] group-hover:duration-200 group-focus-within:scale-[1.115] group-focus-within:duration-200"
             sizes="(min-width: 1200px) 22vw, (min-width: 640px) 40vw, 90vw"
           />
         ) : (
@@ -105,7 +105,7 @@ export function EventCard({
 
       {/* Figma hover: the photo drops to 70% over the card's white fill,
           i.e. a 30% white wash */}
-      <div className="absolute inset-0 bg-white opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-30 group-focus-within:opacity-30" />
+      <div className="absolute inset-0 bg-white opacity-0 transition-opacity duration-[250ms] ease-out group-hover:opacity-30 group-hover:duration-200 group-focus-within:opacity-30 group-focus-within:duration-200" />
 
       {/* Gradient overlay */}
       <div
@@ -123,7 +123,7 @@ export function EventCard({
           aria-label={`${labels.reserve}: ${card.title}`}
           // Figma hover button: #fdfcf8 pill, radius 60, 10/32 padding,
           // Hanken Grotesk SemiBold 14px in #1f281b, scaled with the card.
-          className="pointer-events-auto inline-flex items-center whitespace-nowrap rounded-full bg-[#fdfcf8] text-[#1f281b] opacity-0 transition-[opacity,background-color,color] duration-200 ease-out hover:bg-[#2e3a28] hover:text-white group-hover:opacity-100 group-focus-within:opacity-100"
+          className="btn-light pointer-events-auto whitespace-nowrap opacity-0 [transition-property:opacity,background-color,color] duration-[250ms] group-hover:opacity-100 group-hover:duration-200 group-focus-within:opacity-100 group-focus-within:duration-200 active:duration-[60ms]"
           style={{
             paddingInline: size(32),
             paddingBlock: size(10),
@@ -202,7 +202,7 @@ export function EventCard({
             // an inline style always wins the cascade over a class, so
             // `group-hover:mt-0`/`max-h-0` could never override them there —
             // the description would never actually collapse.
-            className="line-clamp-2 max-h-[2.6em] overflow-hidden capitalize text-white transition-all duration-300 group-hover:max-h-0 group-hover:opacity-0"
+            className="motion-instant line-clamp-2 max-h-[2.6em] overflow-hidden capitalize text-white transition-[max-height,opacity] duration-[250ms] ease-out group-hover:max-h-0 group-hover:opacity-0 group-hover:duration-200"
             style={
               {
                 fontFamily: 'var(--font-hanken)',

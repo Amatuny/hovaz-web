@@ -304,11 +304,7 @@ export function BookingForm({
         <button
           type="submit"
           disabled={isLoading || !turnstileToken || turnstileExpired}
-          className="btn-primary w-full"
-          style={{
-            opacity: isLoading || !turnstileToken ? 0.7 : 1,
-            cursor: isLoading || !turnstileToken ? 'not-allowed' : 'pointer',
-          }}
+          className="btn-primary btn-md w-full"
         >
           {isLoading ? 'Sending...' : ctaText}
         </button>

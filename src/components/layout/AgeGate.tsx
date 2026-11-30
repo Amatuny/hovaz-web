@@ -193,15 +193,15 @@ export function AgeGate({ verified, imageUrl, imageAlt }: AgeGateProps) {
               type="button"
               onClick={confirm}
               data-autofocus
-              className="flex-1 cursor-pointer rounded-full text-white transition-colors hover:bg-[#1f281b]"
-              style={{ ...buttonBase, backgroundColor: '#2e3a28' }}
+              className="btn-primary flex-1"
+              style={buttonBase}
             >
               {t('confirm')}
             </button>
             <button
               type="button"
               onClick={() => setDeclined(true)}
-              className="flex-1 cursor-pointer rounded-full transition-colors hover:bg-black/5"
+              className="flex-1 cursor-pointer rounded-full transition-colors duration-200 ease-out hover:bg-black/5 active:bg-black/10 active:duration-[60ms]"
               style={{ ...buttonBase, border: '1px solid #1a1d17', color: '#1a1d17' }}
             >
               {t('decline')}

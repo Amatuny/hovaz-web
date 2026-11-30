@@ -22,7 +22,7 @@ export function ExperienceCard({ tour }: ExperienceCardProps) {
             src={urlFor(tour.mainImage).width(600).height(400).url()}
             alt={tour.mainImage.alt ?? tour.title}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="motion-scale object-cover transition-transform duration-700 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (

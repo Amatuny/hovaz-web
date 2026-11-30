@@ -110,15 +110,7 @@ export default function LoginPage() {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full"
-              style={{
-                opacity: loading ? 0.7 : 1,
-                cursor: loading ? 'not-allowed' : 'pointer',
-              }}
-            >
+            <button type="submit" disabled={loading} className="btn-primary btn-md w-full">
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>

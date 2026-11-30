@@ -57,14 +57,14 @@ export function WineCard({ wine, labels = DEFAULT_LABELS }: WineCardProps) {
           tall, pinned to the top of the window (its bottom 46px is cropped),
           and fills the whole card on hover. */}
       <div
-        className="relative h-[var(--wc-photo)] shrink-0 overflow-hidden transition-[height] duration-200 ease-out group-focus-within:h-full group-hover:h-full"
+        className="motion-instant relative h-[var(--wc-photo)] shrink-0 overflow-hidden transition-[height] duration-200 ease-out group-focus-within:h-full group-hover:h-full"
         style={{
           background: 'linear-gradient(to bottom, rgba(53,63,48,0.12), rgba(160,174,152,0.12))',
         }}
       >
         {wine.mainImage?.asset?._ref ? (
           <div
-            className="absolute inset-x-0 top-0 h-[var(--wc-img)] transition-[height] duration-200 ease-out group-focus-within:h-full group-hover:h-full"
+            className="motion-instant absolute inset-x-0 top-0 h-[var(--wc-img)] transition-[height] duration-200 ease-out group-focus-within:h-full group-hover:h-full"
             style={{ '--wc-img': w(406) } as React.CSSProperties}
           >
             <Image
@@ -92,7 +92,7 @@ export function WineCard({ wine, labels = DEFAULT_LABELS }: WineCardProps) {
       {/* Default state — cream body panel (32px padding, 8px gaps); collapses
           away on hover so the photo above grows to fill the card */}
       <div
-        className="flex max-h-[var(--wc-body-max)] flex-1 flex-col overflow-hidden p-[var(--wc-body-pad)] opacity-100 transition-[max-height,opacity,padding] duration-200 ease-out group-focus-within:max-h-0 group-focus-within:p-0 group-focus-within:opacity-0 group-hover:max-h-0 group-hover:p-0 group-hover:opacity-0"
+        className="motion-instant flex max-h-[var(--wc-body-max)] flex-1 flex-col overflow-hidden p-[var(--wc-body-pad)] opacity-100 transition-[max-height,opacity,padding] duration-200 ease-out group-focus-within:max-h-0 group-focus-within:p-0 group-focus-within:opacity-0 group-hover:max-h-0 group-hover:p-0 group-hover:opacity-0"
         style={{ backgroundColor: '#f2eddd', gap: w(8) }}
       >
         {typeLabel && (
@@ -218,11 +218,11 @@ export function WineCard({ wine, labels = DEFAULT_LABELS }: WineCardProps) {
         )}
 
         {/* Figma white text link: 16px, 2px tracking, 8/4 padding, 8px gap.
-            Its own hover (863:7579) fades it to 78%; pressed nudges it 1px. */}
+            Handoff §3.6: hover drops to 78% (text + border 82%), press = full. */}
         <Link
           href={`/wines/${wine.slug.current}`}
           aria-label={`${labels.card.discover}: ${wine.name}`}
-          className="inline-flex w-fit items-center border-b-2 capitalize transition-opacity duration-150 ease-out hover:opacity-[0.78] active:translate-y-px"
+          className="link-photo inline-flex w-fit items-center border-b-2 capitalize"
           style={{
             gap: w(8),
             paddingInline: w(8),
@@ -231,8 +231,6 @@ export function WineCard({ wine, labels = DEFAULT_LABELS }: WineCardProps) {
             fontWeight: 600,
             fontSize: w(16),
             letterSpacing: w(2),
-            color: '#fdfcf8',
-            borderColor: '#fdfcf8',
           }}
         >
           {labels.card.discover}

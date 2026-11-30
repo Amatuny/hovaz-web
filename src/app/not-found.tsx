@@ -26,8 +26,7 @@ function formatNextUpDate(startDate?: string) {
   return `${day} · ${time}`
 }
 
-const pillBase =
-  'inline-flex h-10 items-center justify-center rounded-full px-12 whitespace-nowrap transition-colors duration-300'
+const pillBase = 'h-10 px-12 whitespace-nowrap'
 const pillText = {
   fontFamily: 'var(--font-hanken)',
   fontWeight: 600,
@@ -81,18 +80,10 @@ export default async function NotFound() {
       </p>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row">
-        <Link
-          href="/"
-          className={`${pillBase} text-white hover:bg-[var(--color-brand-forest)]`}
-          style={{ ...pillText, backgroundColor: 'var(--color-brand-olive)' }}
-        >
+        <Link href="/" className={`btn-primary ${pillBase}`} style={pillText}>
           Back To Home
         </Link>
-        <Link
-          href="/events"
-          className={`${pillBase} border-[1.5px] border-[var(--color-brand-olive)] text-[var(--color-brand-olive)] hover:bg-[#dcdbd1]`}
-          style={pillText}
-        >
+        <Link href="/events" className={`btn-outline ${pillBase}`} style={pillText}>
           See Upcoming Events
         </Link>
       </div>
@@ -166,19 +157,16 @@ function NextUpCard({ event }: { event: Event }) {
         )}
         <Link
           href={href}
-          className="group mt-2 inline-flex items-center gap-2 self-start uppercase transition-colors hover:text-[var(--color-brand-gold)]"
+          className="link-text mt-2 inline-flex items-center gap-2 self-start uppercase"
           style={{
             fontFamily: 'var(--font-hanken)',
             fontWeight: 600,
             fontSize: '12px',
             letterSpacing: '0.5px',
-            color: '#1a1d17',
           }}
         >
           Reserve Your Seat
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-            →
-          </span>
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </article>

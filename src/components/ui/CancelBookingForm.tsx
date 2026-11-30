@@ -56,8 +56,7 @@ const bodyStyle: CSSProperties = {
   color: BODY,
 }
 
-const primaryButtonClass =
-  'flex w-full items-center justify-center rounded-full bg-[var(--color-brand-olive)] text-white transition-colors hover:bg-[var(--color-brand-gold)] disabled:cursor-not-allowed disabled:opacity-60'
+const primaryButtonClass = 'btn-primary w-full'
 
 const buttonStyle: CSSProperties = {
   height: fig(48),
@@ -515,8 +514,8 @@ export function CancelBookingForm() {
                 <Link
                   href="/"
                   aria-disabled={isLoading}
-                  className={`flex items-center justify-center rounded-full transition-colors hover:bg-[var(--color-brand-olive)] hover:text-white ${isLoading ? 'pointer-events-none opacity-60' : ''}`}
-                  style={{ ...pillButtonStyle, color: INK, boxShadow: `inset 0 0 0 1.5px ${INK}` }}
+                  className="btn-outline"
+                  style={pillButtonStyle}
                 >
                   Keep Booking
                 </Link>
@@ -524,7 +523,7 @@ export function CancelBookingForm() {
                   type="button"
                   onClick={handleCancel}
                   disabled={isLoading}
-                  className="flex items-center justify-center rounded-full text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex items-center justify-center rounded-full text-white transition-opacity duration-200 ease-out hover:opacity-90 active:opacity-100 active:duration-[60ms] disabled:opacity-60"
                   style={{ ...pillButtonStyle, backgroundColor: CANCEL_RED }}
                 >
                   {isLoading ? 'Cancelling…' : 'Cancel Booking'}

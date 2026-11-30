@@ -32,7 +32,7 @@ export function DateFilterCalendar({
           fontWeight: 600,
           fontSize: fig(10),
           letterSpacing: fig(1),
-          color: '#a8a290',
+          color: 'var(--surface-label, #a8a290)',
         }}
       >
         {labels.label}
@@ -47,7 +47,7 @@ export function DateFilterCalendar({
           fontFamily: 'var(--font-hanken)',
           fontWeight: 600,
           fontSize: fig(14),
-          color: '#4f4542',
+          color: 'var(--surface-value, #4f4542)',
         }}
       >
         <span>
@@ -61,7 +61,7 @@ export function DateFilterCalendar({
           viewBox="0 0 10 6"
           fill="none"
           className="pointer-events-none shrink-0"
-          style={{ color: '#1a1d17' }}
+          style={{ color: 'var(--surface-value, #4f4542)' }}
         >
           <path
             d="M1 1L5 5L9 1"

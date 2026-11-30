@@ -30,11 +30,8 @@ function OutlineButton({ href, children }: { href: string; children: React.React
   return (
     <Link
       href={href}
-      className="inline-flex shrink-0 items-center justify-center rounded-full capitalize text-[var(--color-brand-olive)] transition-colors duration-200 ease-out hover:bg-[rgba(46,58,40,0.15)] active:bg-[rgba(46,58,40,0.45)] active:duration-[60ms]"
+      className="btn-outline shrink-0 capitalize"
       style={{
-        borderWidth: '1.5px',
-        borderStyle: 'solid',
-        borderColor: 'var(--color-brand-olive)',
         paddingInline: fig(64),
         paddingBlock: fig(12),
         gap: fig(8),
@@ -421,15 +418,16 @@ function EstateSwitcher({
                 key={estate._id}
                 type="button"
                 onClick={() => selectEstate(estate)}
-                className="cursor-pointer whitespace-nowrap rounded-full transition-colors"
+                // Handoff §3.8: hover 20% forest, press 35%; the chosen
+                // estate is filled and doesn't react to the pointer.
+                aria-pressed={active}
+                className="switch-btn whitespace-nowrap"
                 style={{
                   paddingInline: fig(32),
                   paddingBlock: fig(16),
                   fontFamily: 'var(--font-hanken)',
                   fontWeight: 600,
                   fontSize: fig(16),
-                  backgroundColor: active ? 'var(--color-brand-olive)' : 'transparent',
-                  color: active ? '#fdfcf8' : '#1a1d17',
                 }}
               >
                 {estateLabel(estate)}

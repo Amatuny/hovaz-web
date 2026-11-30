@@ -29,10 +29,10 @@ export default function Error({ error, reset }: ErrorProps) {
           We encountered an unexpected error. Please try again.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button onClick={reset} className="btn-primary">
+          <button onClick={reset} className="btn-primary btn-md">
             Try Again
           </button>
-          <Link href="/" className="btn-secondary">
+          <Link href="/" className="btn-outline btn-md">
             Back to Home
           </Link>
         </div>
