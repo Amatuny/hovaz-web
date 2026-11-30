@@ -173,7 +173,7 @@ function AddOnEventCard({ event }: { event: Event }) {
           src={urlFor(event.mainImage).width(1040).height(800).url()}
           alt={event.mainImage.alt ?? event.title}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="motion-scale object-cover transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 1024px) 100vw, 33vw"
         />
       ) : (
@@ -487,7 +487,7 @@ export function TourExperienceDetail({
               href={estate.menuUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center capitalize text-[var(--color-brand-olive)] transition-colors duration-200 ease-out hover:bg-[rgba(46,58,40,0.15)] active:bg-[rgba(46,58,40,0.45)] active:duration-[60ms]"
+              className="btn-outline capitalize"
               style={{
                 border: '1.5px solid var(--color-brand-olive)',
                 borderRadius: fig(60),

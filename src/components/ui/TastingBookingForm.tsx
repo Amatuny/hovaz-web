@@ -91,7 +91,7 @@ function Stepper({
         aria-label={`Remove one ${label}`}
         disabled={count === 0}
         onClick={() => onChange(count - 1)}
-        className="flex cursor-pointer items-center justify-center disabled:cursor-not-allowed"
+        className="flex cursor-pointer items-center justify-center disabled:cursor-default"
         style={buttonStyle}
       >
         −
@@ -114,7 +114,7 @@ function Stepper({
         aria-label={`Add one ${label}`}
         disabled={count >= 99}
         onClick={() => onChange(count + 1)}
-        className="flex cursor-pointer items-center justify-center disabled:cursor-not-allowed"
+        className="flex cursor-pointer items-center justify-center disabled:cursor-default"
         style={buttonStyle}
       >
         +
@@ -353,7 +353,6 @@ const noteBoxStyle: React.CSSProperties = {
 }
 
 const primaryButtonStyle: React.CSSProperties = {
-  backgroundColor: '#2e3a28',
   borderRadius: fig(60),
   paddingInline: fig(64),
   paddingBlock: fig(12),
@@ -1098,7 +1097,7 @@ export function TastingBookingForm({
                   aria-label="Decrease guests"
                   disabled={guestCount <= minGuests}
                   onClick={() => setGuestCount((c) => Math.max(minGuests, c - 1))}
-                  className="flex cursor-pointer items-center justify-center disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex cursor-pointer items-center justify-center disabled:cursor-default disabled:opacity-30"
                   style={{
                     width: fig(32),
                     height: fig(32),
@@ -1114,7 +1113,7 @@ export function TastingBookingForm({
                   aria-label="Increase guests"
                   disabled={guestCount >= MAX_GROUP_SIZE}
                   onClick={() => setGuestCount((c) => Math.min(MAX_GROUP_SIZE, c + 1))}
-                  className="flex cursor-pointer items-center justify-center disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex cursor-pointer items-center justify-center disabled:cursor-default disabled:opacity-30"
                   style={{
                     width: fig(32),
                     height: fig(32),
@@ -1140,7 +1139,7 @@ export function TastingBookingForm({
 
           <button
             type="submit"
-            className="w-full cursor-pointer capitalize text-white"
+            className="btn-primary w-full capitalize"
             style={primaryButtonStyle}
           >
             Continue To Your Details
@@ -1212,7 +1211,7 @@ export function TastingBookingForm({
 
           <button
             type="submit"
-            className="w-full cursor-pointer capitalize text-white"
+            className="btn-primary w-full capitalize"
             style={primaryButtonStyle}
           >
             Continue To Payment
@@ -1389,7 +1388,7 @@ export function TastingBookingForm({
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full cursor-pointer capitalize text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-70"
+            className="btn-primary w-full capitalize"
             style={primaryButtonStyle}
           >
             {isLoading ? 'Processing…' : ctaText}

@@ -170,13 +170,10 @@ export function Navigation({ settings }: NavigationProps) {
                 {navLinks.map((link) => {
                   const isOpen = openDropdown === link.key
                   return link.children ? (
-                    <div
-                      key={link.key}
-                      ref={isOpen ? dropdownRef : undefined}
-                      className="relative"
-                      onMouseEnter={() => setOpenDropdown(link.key)}
-                      onMouseLeave={() => setOpenDropdown(null)}
-                    >
+                    // Click to open, click again to close (handoff §4.3) — not a
+                    // hover menu: that kept closing as the pointer crossed the
+                    // gap between label and menu.
+                    <div key={link.key} ref={isOpen ? dropdownRef : undefined} className="relative">
                       <button
                         type="button"
                         onClick={() => setOpenDropdown(isOpen ? null : link.key)}
@@ -191,51 +188,53 @@ export function Navigation({ settings }: NavigationProps) {
                           viewBox="0 0 8 5"
                           fill="none"
                           aria-hidden="true"
-                          className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                          className={`transition-transform duration-[140ms] ease-out motion-instant ${isOpen ? 'rotate-180' : ''}`}
                         >
                           <path d="M1 1l3 3 3-3" stroke="currentColor" strokeWidth="1.2" />
                         </svg>
                       </button>
-                      {/* pt-4 (not mt-4) keeps the gap inside the hover area,
-                          so the menu stays open while the pointer moves down */}
-                      {isOpen && (
-                        <div className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4">
-                          {/* Figma "estates-dropdown" (3462:4714): 260px, white,
+                      {/* Always mounted so it can fade in and out (140ms) */}
+                      <div
+                        data-open={isOpen}
+                        aria-hidden={!isOpen}
+                        inert={!isOpen}
+                        className="nav-dropdown absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4"
+                      >
+                        {/* Figma "estates-dropdown" (3462:4714): 260px, white,
                               1px black/10 border, radius 8, 16px padding, shadow
                               0 8 24 black/12; options 12px apart with a 1px
-                              #d8d6d5 rule between them. Options: 15px Hanken
-                              Regular, 1.6px tracking, 12px padding, radius 8.
-                              Hover → cream #f2eddd; pressed → forest #2e3a28,
-                              white text. */}
-                          {/* Scaled by --figma-scale like the nav links above it, so
+                              #d8d6d5 rule between them. Options (handoff §4.4):
+                              Hanken Medium 13, row 26 tall, radius 8. Hover →
+                              cream #f2eddd (100ms); press → forest, white (60ms). */}
+                        {/* Scaled by --figma-scale like the nav links above it, so
                               it keeps the design's proportions below 1900px. */}
-                          <div
-                            className="flex flex-col rounded-lg border border-black/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
-                            style={{ width: fig(260), padding: fig(16), gap: fig(12) }}
-                          >
-                            {link.children.map((child, i) => (
-                              <Fragment key={child.href}>
-                                {i > 0 && <div aria-hidden="true" className="h-px bg-[#d8d6d5]" />}
-                                <Link
-                                  href={child.href}
-                                  onClick={() => setOpenDropdown(null)}
-                                  className="rounded-lg text-black transition-colors duration-[120ms] ease-out hover:bg-[#f2eddd] active:bg-[#2e3a28] active:text-white"
-                                  style={{
-                                    padding: fig(12),
-                                    fontFamily: 'var(--font-hanken)',
-                                    fontWeight: 400,
-                                    fontSize: `max(12px, ${fig(15)})`,
-                                    lineHeight: 1.33,
-                                    letterSpacing: fig(1.6),
-                                  }}
-                                >
-                                  {child.label}
-                                </Link>
-                              </Fragment>
-                            ))}
-                          </div>
+                        <div
+                          className="flex flex-col rounded-lg border border-black/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+                          style={{ width: fig(260), padding: fig(16), gap: fig(12) }}
+                        >
+                          {link.children.map((child, i) => (
+                            <Fragment key={child.href}>
+                              {i > 0 && <div aria-hidden="true" className="h-px bg-[#d8d6d5]" />}
+                              <Link
+                                href={child.href}
+                                onClick={() => setOpenDropdown(null)}
+                                className="flex items-center rounded-lg text-black transition-colors duration-100 ease-out hover:bg-[#f2eddd] active:bg-[#2e3a28] active:text-white active:duration-[60ms]"
+                                style={{
+                                  minHeight: `max(24px, ${fig(26)})`,
+                                  paddingInline: fig(12),
+                                  fontFamily: 'var(--font-hanken)',
+                                  fontWeight: 500,
+                                  fontSize: `max(12px, ${fig(13)})`,
+                                  lineHeight: 1.33,
+                                  letterSpacing: fig(1.6),
+                                }}
+                              >
+                                {child.label}
+                              </Link>
+                            </Fragment>
+                          ))}
                         </div>
-                      )}
+                      </div>
                     </div>
                   ) : link.href ? (
                     <Link key={link.key} href={link.href} className={linkClass(link.href)}>

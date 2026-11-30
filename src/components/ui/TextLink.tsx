@@ -9,8 +9,8 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
   return (
     <Link
       href={href}
-      // Figma states: hover -> 78% opacity, pressed -> content nudged 1px down
-      className="inline-flex w-fit items-center gap-2 border-b-2 border-[#2e3a28] px-2 py-1 capitalize text-[#2e3a28] transition-opacity duration-150 ease-out hover:opacity-[0.78] active:translate-y-px"
+      // Handoff §3.5: hover turns text and underline #720000, press #4a0000 — no movement
+      className="link-text inline-flex w-fit items-center gap-2 border-b-2 px-2 py-1 capitalize"
       style={{
         fontFamily: 'var(--font-hanken)',
         fontWeight: 600,

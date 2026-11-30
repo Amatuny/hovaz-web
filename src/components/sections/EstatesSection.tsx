@@ -52,11 +52,12 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
                 // Equal widths at rest (Figma 750.5px each); on md+ the hovered
                 // card grows to Figma's hover split, 1023 : 478 = 2.14 : 1. Row-only, so the
                 // stacked mobile cards keep their fixed height.
-                className={`group relative block h-[400px] w-full max-w-[350px] min-w-0 overflow-hidden lg:h-[calc(var(--figma-scale)*595px)] lg:max-w-[calc(var(--figma-scale)*750.5px)] xl:max-w-none xl:basis-0 ${isHovered ? 'xl:grow-[2.14]' : 'xl:grow'}`}
+                className={`motion-instant group relative block h-[400px] w-full max-w-[350px] min-w-0 overflow-hidden lg:h-[calc(var(--figma-scale)*595px)] lg:max-w-[calc(var(--figma-scale)*750.5px)] xl:max-w-none xl:basis-0 ${isHovered ? 'xl:grow-[2.14]' : 'xl:grow'}`}
                 style={{
                   // Figma "Location Card": radius 24 on mobile, 28 on desktop
                   borderRadius: mfig(24, 28),
-                  transition: 'flex-grow 600ms cubic-bezier(0.65, 0, 0.35, 1)',
+                  // Handoff §6: location cards 500ms ease-out
+                  transition: 'flex-grow 500ms ease-out',
                 }}
               >
                 {estate.mainImage?.asset?._ref ? (
@@ -64,7 +65,7 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
                     src={urlFor(estate.mainImage).width(1400).height(1000).url()}
                     alt={estate.mainImage.alt ?? estate.name}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="motion-scale object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />
                 ) : (
@@ -132,7 +133,7 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
                   <Link
                     href={estateHref(estate)}
                     aria-label={`${texts.linkText}: ${estate.name}`}
-                    className="inline-flex items-center border-b-2 border-[#fdfcf8] capitalize text-[#fdfcf8] transition-opacity duration-150 ease-out hover:opacity-[0.78] active:translate-y-px"
+                    className="link-photo inline-flex items-center border-b-2 capitalize"
                     style={{
                       gap: fig(8),
                       paddingInline: fig(8),

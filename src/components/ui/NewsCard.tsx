@@ -36,7 +36,7 @@ export function NewsCard({
           src={urlFor(item.featuredImage).width(800).height(560).url()}
           alt={item.featuredImage.alt ?? item.title}
           fill
-          className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
+          className="motion-scale object-cover transition-transform duration-200 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
           sizes="400px"
           draggable={false}
         />
@@ -98,7 +98,7 @@ export function NewsCard({
             <Link
               href={href}
               aria-label={`${labels.card.learnMore}: ${item.title}`}
-              className="inline-flex items-center border-b-2 border-[#fdfcf8] text-[#fdfcf8] transition-opacity duration-150 ease-out hover:opacity-[0.78] active:translate-y-px"
+              className="link-photo inline-flex items-center border-b-2"
               style={{
                 marginTop: fig(16),
                 paddingInline: fig(8),

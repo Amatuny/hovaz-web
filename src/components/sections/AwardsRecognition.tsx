@@ -129,7 +129,7 @@ export function AwardsRecognition({
       </div>
       <Link
         href="/awards"
-        className="capitalize text-[var(--color-brand-olive)] transition-colors duration-200 ease-out hover:bg-[rgba(46,58,40,0.15)] active:bg-[rgba(46,58,40,0.45)] active:duration-[60ms]"
+        className="btn-outline capitalize"
         style={{
           border: '1.5px solid var(--color-brand-olive)',
           borderRadius: fig(60),

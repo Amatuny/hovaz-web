@@ -154,7 +154,7 @@ export default async function ContactDetailPage({ params }: Props) {
             '?subject=Re: ' +
             (contact.subject ?? 'Your message to HOVAZ')
           }
-          className="btn-primary inline-flex"
+          className="btn-primary btn-md"
           style={{ textDecoration: 'none' }}
         >
           Reply via Email

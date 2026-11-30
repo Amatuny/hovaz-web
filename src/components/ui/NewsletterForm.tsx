@@ -106,7 +106,7 @@ export function NewsletterForm({
             lineHeight: '14px',
             letterSpacing: '2.5px',
             opacity: isLoading ? 0.6 : 1,
-            cursor: isLoading ? 'not-allowed' : 'pointer',
+            cursor: isLoading ? 'default' : 'pointer',
           }}
         >
           {isLoading ? `${buttonText}…` : buttonText}

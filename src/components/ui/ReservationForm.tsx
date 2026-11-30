@@ -421,9 +421,8 @@ export function ReservationForm({
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full cursor-pointer capitalize text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-70"
+        className="btn-primary w-full capitalize"
         style={{
-          backgroundColor: '#2e3a28',
           borderRadius: fig(60),
           paddingInline: fig(64),
           paddingBlock: fig(12),

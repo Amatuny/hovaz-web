@@ -111,6 +111,38 @@
   ::-webkit-scrollbar { width: 5px; }
   ::-webkit-scrollbar-track { background: var(--color-brand-cream); }
   ::-webkit-scrollbar-thumb { background: var(--color-brand-gold); border-radius: 9999px; }
+
+  /* ── Interaction timing (QA Interaction Handoff §2) ──
+     Three durations, one easing (ease-out). Cards keep their own timings. */
+  :root {
+    --dur-press: 60ms;     /* every press, everywhere */
+    --dur-hover-sm: 100ms; /* nav links, language, menu rows, filters, pagination */
+    --dur-hover: 200ms;    /* buttons, text links, arrows, switcher buttons */
+  }
+
+  /* §8: anything interactive is a pointer target (Tailwind v4's preflight
+     resets buttons to the default cursor); disabled controls keep default. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  button:disabled { cursor: default; }
+
+  /* §9: visible keyboard focus — 2px forest outline, 2px offset. Only on
+     :focus-visible, so mouse clicks don't draw it. */
+  :where(a, button, [role='button'], [tabindex], summary, select):focus-visible {
+    outline: 2px solid #2e3a28;
+    outline-offset: 2px;
+  }
+
+  /* §8: reduced motion keeps colour changes but drops movement and scaling */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .motion-scale { transform: none !important; }
+    .motion-instant { transition-duration: 0s !important; }
+  }
 }
 
 /* ─────────────────────────────────────────
@@ -269,135 +301,219 @@
     }
   }
 
-  /* ── Buttons ── */
-  .btn-primary {
+  /* ── Buttons (QA Interaction Handoff §3) ──
+     Variant classes own colour and state only; size classes own geometry.
+     A button never changes size, weight or type between states — only colour.
+     Hover 200ms ease-out, press 60ms ease-out (handoff §2). Hover rules sit
+     inside (hover: hover) so touch devices never get a sticky hover. */
+  .btn-primary,
+  .btn-outline,
+  .btn-ghost,
+  .btn-light,
+  .btn-arrow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.875rem 2rem;
-    background-color: var(--color-brand-burgundy);
-    color: white;
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    transition: background-color 300ms;
+    border-radius: 60px;
     cursor: pointer;
-    border: none;
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: var(--dur-hover);
+    transition-timing-function: ease-out;
+  }
+  :is(.btn-primary, .btn-outline, .btn-ghost, .btn-light, .btn-arrow):active {
+    transition-duration: var(--dur-press);
   }
 
-  .btn-primary:hover { background-color: var(--color-brand-gold); }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.875rem 2rem;
-    border: 1px solid var(--color-brand-burgundy);
-    color: var(--color-brand-burgundy);
-    background: transparent;
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    transition: all 300ms;
-    cursor: pointer;
+  /* Sizes (§3.1) — scaled with the page like every other Figma value, with
+     readable floors on small screens. Width hugs the label. */
+  .btn-lg {
+    padding: calc(var(--figma-scale) * 12px) max(24px, calc(var(--figma-scale) * 64px));
+    font-family: var(--font-hanken);
+    font-weight: 600;
+    font-size: max(14px, calc(var(--figma-scale) * 16px));
+    line-height: max(20px, calc(var(--figma-scale) * 24px));
+    letter-spacing: max(1.5px, calc(var(--figma-scale) * 2px));
+  }
+  .btn-md {
+    padding: calc(var(--figma-scale) * 10px) max(20px, calc(var(--figma-scale) * 32px));
+    font-family: var(--font-hanken);
+    font-weight: 600;
+    font-size: max(13px, calc(var(--figma-scale) * 14px));
+    line-height: 18px;
+    letter-spacing: max(1.2px, calc(var(--figma-scale) * 1.6px));
+  }
+  .btn-sm {
+    padding: 8px 24px;
+    font-family: var(--font-hanken);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 1.2px;
   }
 
-  .btn-secondary:hover {
-    background-color: var(--color-brand-burgundy);
-    color: white;
+  /* §3.2 Primary */
+  .btn-primary { background-color: #2e3a28; color: #fff; border: none; }
+  @media (hover: hover) {
+    .btn-primary:hover { background-color: #414b3c; }
+  }
+  .btn-primary:active { background-color: #24301e; box-shadow: inset 0 12px 30px rgba(0, 0, 0, 0.3); }
+  .btn-primary.btn-md:active { box-shadow: inset 0 8px 30px rgba(0, 0, 0, 0.3); }
+
+  /* Disabled — any variant: no hover, no press, default cursor */
+  :is(.btn-primary, .btn-outline, .btn-ghost, .btn-light):is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+    pointer-events: none;
+  }
+  .btn-primary:is(:disabled, [aria-disabled='true']) {
+    background-color: #e8e4d8;
+    color: #a8a290;
+    box-shadow: none;
   }
 
+  /* §3.3 Outline — text stays forest in every state */
+  .btn-outline {
+    background-color: transparent;
+    border: 1.5px solid #2e3a28;
+    color: #2e3a28;
+  }
+  @media (hover: hover) {
+    .btn-outline:hover { background-color: rgba(46, 58, 40, 0.15); }
+  }
+  .btn-outline:active { background-color: rgba(46, 58, 40, 0.3); }
+  .btn-outline:is(:disabled, [aria-disabled='true']) { opacity: 0.5; }
+
+  /* §3.4 Ghost — on dark backgrounds and photos */
   .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-brand-burgundy);
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-brand-gold) 60%, transparent);
-    padding-bottom: 2px;
-    transition: all 300ms;
-    background: none;
-    border-top: none;
-    border-left: none;
-    border-right: none;
+    background-color: transparent;
+    border: 1.5px solid #fff;
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .btn-ghost:hover { background-color: rgba(255, 255, 255, 0.15); }
+  }
+  .btn-ghost:active { background-color: rgba(255, 255, 255, 0.29); }
+
+  /* Light pill on photos and dark panels (hero primary, event card CTA,
+     contact form): hover inverts to forest like the arrows, press darkens. */
+  .btn-light { background-color: #fdfcf8; color: #1f281b; border: none; }
+  @media (hover: hover) {
+    .btn-light:hover { background-color: #2e3a28; color: #fff; }
+  }
+  .btn-light:active { background-color: #24301e; color: #fff; }
+  .btn-light:is(:disabled, [aria-disabled='true']) { opacity: 0.6; }
+
+  /* §3.7 Carousel arrow buttons */
+  .btn-arrow {
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    background-color: #fff;
+    color: #1a1d17;
+    box-shadow: 0 4px 16px rgba(26, 29, 23, 0.15);
+    transition-property: background-color, color, opacity;
+  }
+  @media (hover: hover) {
+    .btn-arrow:hover { background-color: #2e3a28; color: #fff; }
+  }
+  .btn-arrow:active { background-color: #24301e; color: #fff; }
+
+  /* §3.5 Text link — colour shift, no movement */
+  .link-text {
+    color: #2e3a28;
+    border-color: #2e3a28;
     cursor: pointer;
+    transition: color var(--dur-hover) ease-out, border-color var(--dur-hover) ease-out;
   }
+  @media (hover: hover) {
+    .link-text:hover { color: #720000; border-color: #720000; }
+  }
+  .link-text:active { color: #4a0000; border-color: #4a0000; transition-duration: var(--dur-press); }
 
-  .btn-ghost:hover { color: var(--color-brand-gold); }
-
-  .btn-white {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.875rem 2rem;
-    background-color: white;
-    color: var(--color-brand-burgundy);
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    transition: background-color 300ms;
+  /* §3.6 Text link on photos ("Discover") */
+  .link-photo {
+    color: #fdfcf8;
+    border-color: #fdfcf8;
     cursor: pointer;
-    border: none;
+    transition: opacity var(--dur-hover) ease-out, color var(--dur-hover) ease-out,
+      border-color var(--dur-hover) ease-out;
+  }
+  @media (hover: hover) {
+    .link-photo:hover {
+      opacity: 0.78;
+      color: rgba(253, 252, 248, 0.82);
+      border-color: rgba(253, 252, 248, 0.82);
+    }
+  }
+  .link-photo:active {
+    opacity: 1;
+    color: #fdfcf8;
+    border-color: #fdfcf8;
+    transition-duration: var(--dur-press);
   }
 
-  .btn-white:hover { background-color: var(--color-brand-cream); }
-
-  .btn-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.625rem 3.25rem;
-    border-radius: 9999px;
-    background-color: var(--color-brand-offwhite);
-    color: var(--color-brand-ink);
-    font-family: var(--font-hanken);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    letter-spacing: 1.25px;
-    text-transform: capitalize;
-    white-space: nowrap;
-    transition: background-color 300ms, color 300ms;
+  /* §3.8 Location switcher — the chosen location is filled by the page and
+     doesn't react to the pointer */
+  .switch-btn {
+    border-radius: 999px;
+    background-color: transparent;
+    color: #1a1d17;
     cursor: pointer;
-    border: none;
+    transition: background-color var(--dur-hover) ease-out, color var(--dur-hover) ease-out;
   }
+  @media (hover: hover) {
+    .switch-btn:not([aria-pressed='true']):hover { background-color: rgba(46, 58, 40, 0.2); }
+  }
+  .switch-btn:not([aria-pressed='true']):active {
+    background-color: rgba(46, 58, 40, 0.35);
+    transition-duration: var(--dur-press);
+  }
+  .switch-btn[aria-pressed='true'] { background-color: #2e3a28; color: #fdfcf8; cursor: default; }
 
-  .btn-pill:hover { background-color: #2e3a28; color: white; }
-
-  .btn-pill-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.625rem 3.25rem;
-    border-radius: 9999px;
-    border: 1.5px solid white;
-    background: transparent;
-    color: white;
-    font-family: var(--font-hanken);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    letter-spacing: 1.25px;
-    text-transform: capitalize;
-    white-space: nowrap;
-    transition: all 300ms;
+  /* ── Pattern A — surface fill (§1, §4.4, §5): menus, inputs, pagination ──
+     Hover fills cream (100ms); press fills forest and flips text and icons to
+     off-white (60ms). Children follow via currentColor or --surface-*. */
+  .surface-row {
+    --surface-label: #a8a290;
+    --surface-value: #4f4542;
+    --surface-ink: #1a1d17;
+    --surface-placeholder: #757575;
+    color: var(--surface-ink);
     cursor: pointer;
+    transition: background-color var(--dur-hover-sm) ease-out, color var(--dur-hover-sm) ease-out;
   }
-
-  /* Figma Ghost hover: 15% white fill, label drops to Regular */
-  .btn-pill-outline:hover { background-color: rgba(255, 255, 255, 0.15); border-color: white; font-weight: 400; }
-
-  @media (max-width: 640px) {
-    .btn-pill, .btn-pill-outline { padding: 0.625rem 1.25rem; font-size: 0.8125rem; }
+  /* Resting fill for rows that aren't transparent (pagination circles). A
+     class, not bg-white: utilities would beat the hover/press fills below. */
+  .surface-row--white { background-color: #fff; }
+  @media (hover: hover) {
+    .surface-row:not([aria-current='page']):hover { background-color: #f2eddd; }
   }
+  .surface-row:not([aria-current='page']):active {
+    --surface-label: #fdfcf8;
+    --surface-value: #fdfcf8;
+    --surface-ink: #fdfcf8;
+    --surface-placeholder: #fdfcf8;
+    background-color: #2e3a28;
+    transition-duration: var(--dur-press);
+  }
+  /* §5.3 Pagination — the current page is filled, no hover, no press */
+  .surface-row[aria-current='page'] {
+    --surface-ink: #fdfcf8;
+    background-color: #2e3a28;
+    cursor: default;
+  }
+  .surface-row:disabled { cursor: default; opacity: 0.4; pointer-events: none; }
+  /* A popover inside a field (the date calendar) is not part of the field:
+     pointing or clicking in it leaves the field at rest. */
+  .surface-field:has([role='dialog']:hover) { background-color: transparent !important; }
+  .surface-field:has([role='dialog']:active) {
+    --surface-label: #a8a290 !important;
+    --surface-value: #4f4542 !important;
+    --surface-placeholder: #757575 !important;
+    background-color: transparent !important;
+  }
+  /* §9 Form fields: 1.5px forest border while focused (inset, so nothing reflows) */
+  .surface-field:focus-within { box-shadow: inset 0 0 0 1.5px #2e3a28; }
 
   /* ── Footer scale ──
      The footer sizes its type, gaps and paddings as Figma px × --fs (fs() in
@@ -431,7 +547,10 @@
   }
   /* min-width 0 lets the button narrow; the spacers give way first and the
      label (an anonymous flex item, min-width auto) never shrinks. */
-  .hero-ctas > a { padding-inline: 0; min-width: 0; max-width: 100%; }
+  .hero-ctas > a {
+    padding-inline: 0; min-width: 0; max-width: 100%; gap: 0; white-space: nowrap;
+    font-family: var(--font-hanken); font-weight: 600; text-transform: capitalize;
+  }
   /* width, not flex-basis: an empty item's flex-basis doesn't count towards
      the button's own max-content width, so it would always sit at the min. */
   .hero-ctas > a::before,
@@ -442,7 +561,7 @@
     min-width: var(--hero-pad-min);
   }
   /* Same 1.5px border on both so the filled and outline pills match in height */
-  .hero-ctas > .btn-pill { border: 1.5px solid transparent; }
+  .hero-ctas > .btn-light { border: 1.5px solid transparent; }
 
   /* ── Typography ── */
   .heading-hero    { font-family: var(--font-playfair); font-weight: 600; font-size: var(--font-size-display-xl); color: var(--color-brand-offwhite); letter-spacing: 1px; line-height: 1.05; }
@@ -471,8 +590,9 @@
 
   .input-field::placeholder { color: var(--color-brand-stone); }
   .input-field:focus {
-    border-color: var(--color-brand-burgundy);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand-burgundy) 30%, transparent);
+    /* Handoff §9: forest border, 1.5px total, until focus leaves */
+    border-color: #2e3a28;
+    box-shadow: inset 0 0 0 0.5px #2e3a28;
   }
 
   .textarea-field {
@@ -490,8 +610,8 @@
 
   .textarea-field::placeholder { color: var(--color-brand-stone); }
   .textarea-field:focus {
-    border-color: var(--color-brand-burgundy);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-brand-burgundy) 30%, transparent);
+    border-color: #2e3a28;
+    box-shadow: inset 0 0 0 0.5px #2e3a28;
   }
 
   .label-field {
@@ -522,45 +642,18 @@
     background: linear-gradient(to bottom, rgba(26,10,13,0.5) 0%, rgba(26,10,13,0.2) 50%, rgba(26,10,13,0.7) 100%);
   }
 
-  /* ── Navigation ── */
-  .nav-link {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--color-brand-charcoal) 80%, transparent);
-    transition: color 200ms;
-    position: relative;
-    text-decoration: none;
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background-color: var(--color-brand-gold);
-    transition: width 300ms;
-  }
-
-  .nav-link:hover { color: var(--color-brand-burgundy); }
-  .nav-link:hover::after { width: 100%; }
-  .nav-link-active { color: var(--color-brand-burgundy); }
-  .nav-link-active::after { width: 100%; }
-
   /* ── Header (Figma: node 785:9369) ── */
-  /* Figma "Nav Link/*": Hanken Grotesk Medium 14px, 2px tracking, black 90%.
-     Hover fades the link to 55% opacity (120ms ease-out) - no colour change. */
+  /* Handoff §4.1: Hanken Grotesk Medium 14px, #000. Hover fades the text to
+     55% (100ms ease-out) — no movement, no underline. */
   .header-nav-link {
     font-family: var(--font-hanken);
     font-weight: 500;
     font-size: max(11px, calc(var(--figma-scale) * 14px));
     letter-spacing: max(1.5px, calc(var(--figma-scale) * 2px));
     text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.9);
-    transition: opacity 120ms ease-out;
+    color: #000;
+    cursor: pointer;
+    transition: opacity var(--dur-hover-sm) ease-out;
     position: relative;
     text-decoration: none;
     white-space: nowrap;
@@ -576,9 +669,18 @@
     letter-spacing: 0.25px;
   }
 
-  /* Hover and the current page share Figma's hover state: 55% opacity, no underline */
-  .header-nav-link:hover,
-  .header-nav-link-active { opacity: 0.55; }
+  /* Hover fades to 55%; the "Two Locations" label stays at 55% while its
+     menu is open (§4.3). */
+  @media (hover: hover) {
+    .header-nav-link:not(.header-nav-link-active):hover { opacity: 0.55; }
+  }
+  .header-nav-link[aria-expanded='true']:not(.header-nav-link-active) { opacity: 0.55; }
+
+  /* Selected (current page, §4.1): green SemiBold, persists, no hover response */
+  .header-nav-link-active {
+    color: #597b27;
+    font-weight: 600;
+  }
 
   .header-lang-link {
     font-family: var(--font-montserrat);
@@ -587,11 +689,21 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     color: #4f4542;
-    transition: opacity 120ms ease-out;
+    cursor: pointer;
+    transition: opacity var(--dur-hover-sm) ease-out;
   }
 
   .header-lang-link[aria-current='true'] { color: #231814; }
-  .header-lang-link:hover { opacity: 0.55; }
+  @media (hover: hover) {
+    .header-lang-link:hover { opacity: 0.55; }
+  }
+
+  /* §4.3 Estates overlay: opens and closes on click, 140ms ease-out */
+  .nav-dropdown {
+    transition: opacity 140ms ease-out, visibility 140ms ease-out;
+  }
+  .nav-dropdown[data-open='false'] { opacity: 0; visibility: hidden; pointer-events: none; }
+  .nav-dropdown[data-open='true'] { opacity: 1; visibility: visible; }
 }
 
 /* ─────────────────────────────────────────

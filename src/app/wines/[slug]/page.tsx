@@ -359,9 +359,8 @@ export default async function WineDetailPage({ params }: Props) {
                 {upcomingEvents.length > 0 && (
                   <Link
                     href={`/events/${upcomingEvents[0].slug.current}`}
-                    className="inline-flex w-full items-center justify-center rounded-full px-8 py-3 text-center capitalize text-white transition-opacity duration-150 ease-out hover:opacity-90 lg:px-16"
+                    className="btn-primary w-full px-8 py-3 text-center capitalize lg:px-16"
                     style={{
-                      backgroundColor: '#2e3a28',
                       fontFamily: 'var(--font-hanken)',
                       fontWeight: 600,
                       fontSize: mfig(15, 16, 14),

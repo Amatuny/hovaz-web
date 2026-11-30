@@ -62,7 +62,7 @@ function SearchIcon() {
       viewBox="0 0 20.5 20.5"
       fill="none"
       className="shrink-0"
-      style={{ color: '#4f4542' }}
+      style={{ color: 'var(--surface-value, #4f4542)' }}
     >
       <path
         d="M19.25 19.25L14.9 14.9M17.25 9.25C17.25 13.6683 13.6683 17.25 9.25 17.25C4.83172 17.25 1.25 13.6683 1.25 9.25C1.25 4.83172 4.83172 1.25 9.25 1.25C13.6683 1.25 17.25 4.83172 17.25 9.25Z"
@@ -83,7 +83,7 @@ function ChevronIcon() {
       viewBox="0 0 10 6"
       fill="none"
       className="pointer-events-none shrink-0"
-      style={{ color: '#1a1d17' }}
+      style={{ color: 'var(--surface-value, #4f4542)' }}
     >
       <path
         d="M1 1L5 5L9 1"
@@ -118,7 +118,7 @@ function FilterSelect({
           fontWeight: 600,
           fontSize: fig(10),
           letterSpacing: fig(1),
-          color: '#a8a290',
+          color: 'var(--surface-label, #a8a290)',
         }}
       >
         {label}
@@ -132,7 +132,7 @@ function FilterSelect({
             fontFamily: 'var(--font-hanken)',
             fontWeight: 600,
             fontSize: fig(14),
-            color: '#4f4542',
+            color: 'var(--surface-value, #4f4542)',
             paddingRight: fig(20),
           }}
         >
@@ -167,12 +167,13 @@ function PageButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex shrink-0 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+      // Handoff §5.3 (Pattern A): white → cream hover (100ms) → forest press
+      // (60ms); the current page is filled and doesn't react to the pointer.
+      aria-current={active ? 'page' : undefined}
+      className="surface-row surface-row--white flex shrink-0 items-center justify-center rounded-full"
       style={{
         width: fig(40),
         height: fig(40),
-        backgroundColor: active ? 'var(--color-brand-olive)' : 'white',
-        color: active ? '#fdfcf8' : '#1a1d17',
         boxShadow: active ? 'none' : '0px 1px 1px 0px rgba(0,0,0,0.08)',
         fontFamily: 'var(--font-hanken)',
         fontWeight: 600,
@@ -272,9 +273,10 @@ export function EventsFilterGrid({
           boxShadow: '0px 1px 1px 0px rgba(0,0,0,0.05)',
         }}
       >
-        <div
-          // Figma field widths 474 : 319.5 : 318.5
-          className="flex min-w-[240px] flex-[474_1_0] items-center border-r"
+        <label
+          // Figma field widths 474 : 319.5 : 318.5. A <label>, so a click
+          // anywhere in the field (it is all one hover target) focuses the input.
+          className="surface-row surface-field flex min-w-[240px] flex-[474_1_0] cursor-text items-center border-r"
           style={{ height: fig(38), gap: fig(10), paddingInline: fig(12), borderColor: '#e6e1d2' }}
         >
           <SearchIcon />
@@ -283,13 +285,17 @@ export function EventsFilterGrid({
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder={labels.searchPlaceholder}
-            className="w-full bg-transparent outline-none placeholder:text-[#757575]"
-            style={{ fontFamily: 'var(--font-hanken)', fontSize: fig(15), color: '#1a1d17' }}
+            className="w-full bg-transparent outline-none placeholder:text-[color:var(--surface-placeholder)]"
+            style={{
+              fontFamily: 'var(--font-hanken)',
+              fontSize: fig(15),
+              color: 'var(--surface-value)',
+            }}
           />
-        </div>
+        </label>
 
         <div
-          className="min-w-[200px] flex-[319.5_1_0] border-r"
+          className="surface-row surface-field min-w-[200px] flex-[319.5_1_0] border-r"
           style={{ paddingInline: fig(12), borderColor: '#e6e1d2' }}
         >
           <DateFilterCalendar
@@ -311,7 +317,10 @@ export function EventsFilterGrid({
           />
         </div>
 
-        <div className="min-w-[200px] flex-[318.5_1_0]" style={{ paddingInline: fig(12) }}>
+        <div
+          className="surface-row surface-field min-w-[200px] flex-[318.5_1_0]"
+          style={{ paddingInline: fig(12) }}
+        >
           <FilterSelect
             label={labels.locationLabel}
             placeholder={labels.locationPlaceholder}
@@ -323,8 +332,8 @@ export function EventsFilterGrid({
 
         <button
           type="submit"
-          // Figma Button / Outline: hover adds a 15% forest tint
-          className="shrink-0 rounded-full capitalize transition-colors duration-150 ease-out hover:bg-[rgba(46,58,40,0.15)]"
+          // Handoff §3.3 Outline: hover 15% forest, press 30%
+          className="btn-outline shrink-0 capitalize"
           style={{
             borderWidth: '1.5px',
             borderStyle: 'solid',

@@ -47,7 +47,7 @@ export function LanguageSwitcher({ variant = 'header' }: LanguageSwitcherProps) 
               onClick={() => handleSelect(locale)}
               disabled={isPending}
               aria-current={isActive}
-              className={`rounded-full uppercase transition-colors disabled:cursor-wait ${
+              className={`rounded-full uppercase transition-colors duration-100 ease-out disabled:cursor-wait ${
                 isActive ? 'bg-[#f2eddd] text-[#1a1d17]' : 'text-[#f2eddd] hover:text-white'
               }`}
               style={{

@@ -76,8 +76,11 @@ export function HeroSection({
 
   // Autoplay never stops — the images keep rolling right-to-left on their own
   // while the headline and buttons stay fixed in the same spot on screen.
+  // Reduced motion (handoff §8): no automatic movement; the pagination bars
+  // still change slides.
   useEffect(() => {
     if (count <= 1) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setTimeout(() => {
       setAnimate(true)
       setForward(true)
@@ -122,7 +125,7 @@ export function HeroSection({
               next one grows into its place. Every card left of the middle is
               narrow, so one step is always narrow + gap. */}
           <div
-            className="flex h-full"
+            className="motion-instant flex h-full"
             style={{
               transform: `translateX(calc(${CENTRE} - ${trackIndex - 1} * ${STEP}))`,
               transition: transition(['transform']),
@@ -142,7 +145,7 @@ export function HeroSection({
               return (
                 <div
                   key={i}
-                  className="relative h-full shrink-0"
+                  className="motion-instant relative h-full shrink-0"
                   style={{
                     width: isActive ? WIDE : NARROW,
                     marginRight: GAP,
@@ -224,10 +227,10 @@ export function HeroSection({
               {/* Stacked below lg, one row from lg up that never wraps — the
                   buttons stay in the same spot whatever the label/language. */}
               <div className="hero-ctas flex flex-col items-start gap-2 lg:flex-row lg:gap-[calc(var(--figma-scale)*16px)]">
-                <a href="#estates" className={`btn-pill ${HERO_BUTTON}`}>
+                <a href="#estates" className={`btn-light ${HERO_BUTTON}`}>
                   {resolvedCtaText}
                 </a>
-                <Link href="/wines" className={`btn-pill-outline ${HERO_BUTTON}`}>
+                <Link href="/wines" className={`btn-ghost ${HERO_BUTTON}`}>
                   {resolvedSecondaryCtaText}
                 </Link>
               </div>

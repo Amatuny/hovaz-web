@@ -243,7 +243,7 @@ export function AlertModal({ open, title, message, actions, onClose }: AlertModa
               key={action.label}
               type="button"
               onClick={action.onClick}
-              className="cursor-pointer rounded-full transition-colors hover:bg-black/5"
+              className="cursor-pointer rounded-full transition-colors duration-200 ease-out hover:bg-black/5 active:bg-black/10 active:duration-[60ms]"
               style={{
                 paddingInline: 'max(8px, calc(var(--figma-scale) * 10px))',
                 paddingBlock: 'max(10px, calc(var(--figma-scale) * 12px))',
@@ -261,9 +261,8 @@ export function AlertModal({ open, title, message, actions, onClose }: AlertModa
               type="button"
               onClick={action.onClick}
               data-autofocus={i === 0 || undefined}
-              className="cursor-pointer rounded-full text-white transition-colors hover:bg-[#1f281b]"
+              className="btn-primary"
               style={{
-                backgroundColor: '#2e3a28',
                 paddingInline: 'max(18px, calc(var(--figma-scale) * 22px))',
                 paddingBlock: 'max(10px, calc(var(--figma-scale) * 12px))',
                 fontFamily: 'var(--font-hanken)',
@@ -322,10 +321,9 @@ export function ResultModal({ open, title, message, action, onClose }: ResultMod
         <Link
           href={action.href}
           data-autofocus
-          className="flex items-center justify-center rounded-full text-white transition-colors hover:bg-[#1f281b]"
+          className="btn-primary"
           style={{
             marginTop: fig(4),
-            backgroundColor: '#2e3a28',
             height: 'max(44px, calc(var(--figma-scale) * 48px))',
             paddingInline: 'max(40px, calc(var(--figma-scale) * 64px))',
             fontFamily: 'var(--font-hanken)',

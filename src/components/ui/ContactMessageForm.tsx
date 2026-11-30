@@ -187,7 +187,7 @@ export function ContactMessageForm({
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center rounded-full bg-[#fdfcf8] text-[#1a1d17] transition-colors hover:bg-[var(--color-brand-gold)] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-light w-full"
               style={{
                 height: fig(52),
                 padding: fig(16),
