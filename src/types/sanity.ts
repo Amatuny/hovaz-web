@@ -253,6 +253,11 @@ export interface Estate {
   eventsCount: number
   link: string
   order?: number
+  // HY/RU translations — display only; `name` stays English as the URL key
+  name_i18n?: { hy?: string; ru?: string }
+  description_i18n?: { hy?: string; ru?: string }
+  tagline_i18n?: { hy?: string; ru?: string }
+  heroHeading_i18n?: { hy?: string; ru?: string }
 }
 
 export interface MascotSettings {

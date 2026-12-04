@@ -9,13 +9,20 @@ import { fig, mfig } from '@/lib/figmaScale'
 import type { Estate } from '@/types/sanity'
 import { HOME_DEFAULTS } from '@/content/defaults'
 import { SectionHead } from '@/components/ui/SectionHead'
+import { pick, type TextSource } from '@/lib/sanity/localize'
+import { defaultLocale, type Locale } from '@/i18n/config'
 
 interface EstatesSectionProps {
   estates: Estate[]
   texts?: typeof HOME_DEFAULTS.estates
+  locale?: Locale
 }
 
-export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: EstatesSectionProps) {
+export function EstatesSection({
+  estates,
+  texts = HOME_DEFAULTS.estates,
+  locale = defaultLocale,
+}: EstatesSectionProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
 
   if (!estates?.length) return null
@@ -38,6 +45,10 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
         >
           {estates.map((estate) => {
             const isHovered = hoveredId === estate._id
+            // Translated for display; links still key off the English name
+            const source = estate as unknown as TextSource
+            const name = pick(source, 'name', locale) ?? estate.name
+            const description = pick(source, 'description', locale) ?? estate.description
 
             return (
               // Only the "Choose yours" button navigates — the card is not a link.
@@ -63,7 +74,7 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
                 {estate.mainImage?.asset?._ref ? (
                   <Image
                     src={urlFor(estate.mainImage).width(1400).height(1000).url()}
-                    alt={estate.mainImage.alt ?? estate.name}
+                    alt={estate.mainImage.alt ?? name}
                     fill
                     className="motion-scale object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -132,7 +143,7 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
                   {/* Figma text link, white, 24px — the card's only link */}
                   <Link
                     href={estateHref(estate)}
-                    aria-label={`${texts.linkText}: ${estate.name}`}
+                    aria-label={`${texts.linkText}: ${name}`}
                     className="link-photo inline-flex items-center border-b-2 capitalize"
                     style={{
                       gap: fig(8),
@@ -169,7 +180,7 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
                       color: '#fdfcf8',
                     }}
                   >
-                    {estate.name}
+                    {name}
                   </h3>
                   <p
                     style={{
@@ -179,7 +190,7 @@ export function EstatesSection({ estates, texts = HOME_DEFAULTS.estates }: Estat
                       color: '#f0ede2',
                     }}
                   >
-                    {estate.description}
+                    {description}
                   </p>
                 </div>
               </div>

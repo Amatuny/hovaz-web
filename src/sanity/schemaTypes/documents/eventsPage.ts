@@ -164,6 +164,7 @@ export const eventsPage = defineType({
       defaults: EVENTS_DEFAULTS.card,
       fields: [
         { key: 'reserve', title: 'Hover Button Text' },
+        { key: 'viewPast', title: 'Hover Button Text — Past Events' },
         { key: 'pastEvent', title: '"Past Event" Badge' },
       ],
     }),

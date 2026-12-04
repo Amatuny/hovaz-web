@@ -5,6 +5,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { EventCard, type EventCardData } from '@/components/ui/EventCard'
 import { DateFilterCalendar } from '@/components/ui/DateFilterCalendar'
 import { fig } from '@/lib/figmaScale'
+import { isEventPast } from '@/lib/journal'
 import type { Event } from '@/types/sanity'
 import { EVENTS_DEFAULTS, type EventCardLabels, type EventFilterLabels } from '@/content/defaults'
 
@@ -31,11 +32,6 @@ function formatEventDate(startDate?: string) {
   return `${day} · ${time}`
 }
 
-function isEventPast(status?: string, startDate?: string) {
-  if (status === 'completed') return true
-  return !!startDate && new Date(startDate).getTime() < Date.now()
-}
-
 function toEventCardData(event: Event): EventCardData {
   return {
     href: `/events/${event.slug.current}`,
@@ -50,7 +46,7 @@ function toEventCardData(event: Event): EventCardData {
         ? [event.eventType.replace(/_/g, ' ')]
         : undefined,
     dateLabel: formatEventDate(event.startDate),
-    isPast: isEventPast(event.status, event.startDate),
+    isPast: isEventPast(event.status, event.startDate, event.endDate),
   }
 }
 

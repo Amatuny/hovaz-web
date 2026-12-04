@@ -17,9 +17,11 @@ export function formatEventDate(startDate?: string) {
   return `${day} · ${time}`
 }
 
-export function isEventPast(status?: string, startDate?: string) {
+/** Completed in Studio, or its end (start, if no end date) has gone by. */
+export function isEventPast(status?: string, startDate?: string, endDate?: string) {
   if (status === 'completed') return true
-  return !!startDate && new Date(startDate).getTime() < Date.now()
+  const endsAt = endDate ?? startDate
+  return !!endsAt && new Date(endsAt).getTime() < Date.now()
 }
 
 export interface JournalCard extends EventCardData {
@@ -61,7 +63,7 @@ export function buildJournalCards(tours: Tour[], events: Event[]): JournalCard[]
         ? [event.eventType.replace(/_/g, ' ')]
         : undefined,
     dateLabel: formatEventDate(event.startDate),
-    isPast: isEventPast(event.status, event.startDate),
+    isPast: isEventPast(event.status, event.startDate, event.endDate),
   }))
 
   return [...tourCards, ...eventCards]
