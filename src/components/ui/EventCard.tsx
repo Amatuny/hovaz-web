@@ -57,6 +57,8 @@ export function EventCard({
   const size = (px: number) => `calc(100cqw * ${+(px / 320).toFixed(5)})`
 
   const tags = card.tags?.length ? card.tags.slice(0, 3) : []
+  // Past events can still be opened, just not booked
+  const ctaLabel = card.isPast ? labels.viewPast : labels.reserve
 
   // Tag pills (handoff §4): 24px tall, 6px top/bottom and 14px left/right
   // padding, radius 100. Fixed height + line-height 1 so the text's own line
@@ -120,7 +122,7 @@ export function EventCard({
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <Link
           href={card.href}
-          aria-label={`${labels.reserve}: ${card.title}`}
+          aria-label={`${ctaLabel}: ${card.title}`}
           // Figma hover button: #fdfcf8 pill, radius 60, 10/32 padding,
           // Hanken Grotesk SemiBold 14px in #1f281b, scaled with the card.
           className="btn-light pointer-events-auto whitespace-nowrap opacity-0 [transition-property:opacity,background-color,color] duration-[250ms] group-hover:opacity-100 group-hover:duration-200 group-focus-within:opacity-100 group-focus-within:duration-200 active:duration-[60ms]"
@@ -134,7 +136,7 @@ export function EventCard({
             lineHeight: 1.3,
           }}
         >
-          {labels.reserve}
+          {ctaLabel}
         </Link>
       </div>
 

@@ -26,6 +26,7 @@ export async function getAllEstates(): Promise<Estate[]> {
   return client.fetch(`
     *[_type == "estate"] | order(order asc) {
       _id, name, description, tagline, "mainImage": mainImage{${IMAGE_FIELDS}},
+      name_i18n, description_i18n, tagline_i18n, heroHeading_i18n,
       "heroImage": heroImage{${IMAGE_FIELDS}}, heroHeading,
       "gallery": gallery[]{${IMAGE_FIELDS}},
       eventsCount, link, order

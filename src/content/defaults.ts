@@ -208,6 +208,7 @@ export const EVENTS_DEFAULTS = {
   /** Event cards, everywhere they appear (incl. the homepage strip) */
   card: {
     reserve: 'Reserve Your Seat',
+    viewPast: 'View Past Event',
     pastEvent: 'Past Event',
   },
   seo: {

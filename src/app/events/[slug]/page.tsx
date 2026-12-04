@@ -12,7 +12,7 @@ import { currentLocale, resolveEventsContent, seoToMetadata } from '@/lib/sanity
 import type { TextSource } from '@/lib/sanity/localize'
 import { urlFor } from '@/lib/sanity/image'
 import { ExperienceDetail } from '@/components/sections/ExperienceDetail'
-import { buildJournalCards } from '@/lib/journal'
+import { buildJournalCards, isEventPast } from '@/lib/journal'
 import { toExperienceType } from '@/lib/experienceType'
 import { PageTracker } from '@/components/analytics/PageTracker'
 
@@ -98,6 +98,9 @@ export default async function EventDetailPage({ params }: Props) {
     : undefined
   const location = event.location ?? t.detail.defaultLocation
 
+  // Past events keep their page but can't be booked
+  const isPast = isEventPast(event.status, event.startDate, event.endDate)
+
   const dateLocationLabel = event.startDate
     ? `${formatBannerDate(event.startDate)} — ${location}`
     : undefined
@@ -117,17 +120,21 @@ export default async function EventDetailPage({ params }: Props) {
             aboutImages={aboutImages}
             includesHeading={event.includesHeading}
             includesImages={includesImages}
-            reservation={{
-              experienceType: toExperienceType(event.eventType),
-              location,
-              duration: event.duration,
-              dateTimeLabel: formatPanelDate(event.startDate),
-              fixedDate: event.startDate,
-              minGuests: 1,
-              maxGuests: event.capacity ?? 12,
-              // Event's own button text, else Events Page → Reservation Form
-              ctaText: event.ctaText,
-            }}
+            reservation={
+              isPast
+                ? undefined
+                : {
+                    experienceType: toExperienceType(event.eventType),
+                    location,
+                    duration: event.duration,
+                    dateTimeLabel: formatPanelDate(event.startDate),
+                    fixedDate: event.startDate,
+                    minGuests: 1,
+                    maxGuests: event.capacity ?? 12,
+                    // Event's own button text, else Events Page → Reservation Form
+                    ctaText: event.ctaText,
+                  }
+            }
             journalCards={journalCards}
             labels={t.detail}
             formLabels={t.form}

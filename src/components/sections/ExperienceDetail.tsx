@@ -29,7 +29,8 @@ interface ExperienceDetailProps {
   aboutImages: SanityImage[]
   includesHeading?: string
   includesImages: SanityImage[]
-  reservation: {
+  /** Omit to hide the reservation form (e.g. past events) */
+  reservation?: {
     experienceType: BookingInput['experienceType']
     location: string
     duration?: string
@@ -292,7 +293,9 @@ export function ExperienceDetail({
           )}
         </div>
 
-        <ReservationForm experienceTitle={title} {...reservation} labels={formLabels} />
+        {reservation && (
+          <ReservationForm experienceTitle={title} {...reservation} labels={formLabels} />
+        )}
       </div>
 
       {/* Includes */}

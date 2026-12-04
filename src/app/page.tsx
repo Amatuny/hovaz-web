@@ -101,7 +101,7 @@ export default async function HomePage() {
           inside a .section-group things sit 48px apart. */}
       <div className="home-sections page-main page-main--home">
         <div className="section-group">
-          <EstatesSection estates={estates ?? []} texts={content.estates} />
+          <EstatesSection estates={estates ?? []} texts={content.estates} locale={locale} />
           <WineTourSection images={settings?.wineTourGallery ?? []} texts={content.wineTour} />
         </div>
         <SectionDivider variant="symbol" />
